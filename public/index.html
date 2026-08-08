@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mdshare</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>📄 mdshare</h1>
+        <button id="collapseBtn" title="折叠侧栏">◀</button>
+      </div>
+      <div class="shares-section" id="sharesSection">
+        <h2>分享链接</h2>
+        <div id="sharesList"></div>
+      </div>
+      <nav class="file-tree" id="fileTree"></nav>
+    </aside>
+    <main class="main-content">
+      <div class="toolbar">
+        <input
+          type="text"
+          class="line-compare-input"
+          id="lineCompareInput"
+          placeholder="行对比：12-20 vs 45-53"
+          aria-label="Markdown 指定行对比"
+        >
+        <button id="lineCompareBtn" title="对比当前 Markdown 的指定行">对比</button>
+        <button id="refreshBtn" title="刷新">🔄</button>
+      </div>
+      <div class="content-area" id="contentArea">
+        <article class="content" id="content">
+          <div class="loading">选择一个文件开始浏览</div>
+        </article>
+        <nav class="toc" id="toc">
+          <h3>目录</h3>
+          <div id="tocList"></div>
+        </nav>
+      </div>
+    </main>
+  </div>
+  <button class="dark-mode-toggle" id="darkModeToggle" title="切换暗色模式">🌙</button>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/table-enhancer.js"></script>
+  <script src="/line-compare.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
